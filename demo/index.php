@@ -12,6 +12,77 @@
 </head>
 
 <body>
+    <!-- 29th march function and filtering  -->
+
+
+
+    <?php
+    $books = [
+        [
+            'name' => "muhammad sa.",
+            'author' => 'martin lings',
+            'releaseYear' => '2002',
+            'parcheseUrl' => 'https: //example.com'
+        ],
+        [
+            'name' => "godfather",
+            'author' => 'vasca',
+            'releaseYear' => '2007',
+            'parcheseUrl' => "https: //example.com"
+        ],
+        [
+            'name' => "science fictions",
+            'author' => 'humayon ahmmed',
+            'releaseYear' => '2005',
+            'parcheseUrl' => "https: //example.com"
+        ],
+    ];
+
+    function filterByAuthor($books)
+    {
+        $filteredBooks = [];
+
+        foreach ($books as $book) {
+            if ($book['author'] === 'vasca') {
+                $filteredBooks[] = $book;
+            }
+        }
+        return $filteredBooks;
+    }
+
+    ?>
+
+
+    <ul>
+        <?php foreach (filterByAuthor($books) as $book) : ?>
+
+            <li>
+                <a href="example.com">
+                    <?= $book['name']; ?> -by <?= $book['author'] ?>
+                </a>
+            </li>
+
+        <?php endforeach; ?>
+    </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <!-- 24march associative arrays  -->
 
